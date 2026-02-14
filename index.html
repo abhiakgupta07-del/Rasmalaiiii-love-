@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rasmalaiiii✨🎀😚 💛</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+text-align:center;
+font-family:Arial;
+background:linear-gradient(45deg,#ff9a9e,#fad0c4,#ffdde1);
+background-size:400% 400%;
+animation:bgMove 8s infinite alternate;
+overflow:hidden;
+color:#6b1e1e;
+}
+
+@keyframes bgMove{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+#loginBox{margin-top:120px;transition:0.3s;}
+
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+border-radius:25px;
+border:none;
+cursor:pointer;
+margin-top:10px;
+transition:0.3s;
+}
+
+#yesBtn{
+background:white;
+color:#e75480;
+position:absolute;
+left:30%;
+top:75%;
+}
+
+#noBtn{
+background:black;
+color:white;
+position:absolute;
+left:55%;
+top:75%;
+}
+
+#mainContent{display:none;}
+
+.glow{
+font-size:35px;
+color:#ff1493;
+text-shadow:0 0 10px #fff,0 0 20px #ff69b4,0 0 40px #ff1493;
+}
+
+.heart{
+position:absolute;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+.shake{
+animation:shake 0.4s;
+}
+
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-10px);}
+50%{transform:translateX(10px);}
+75%{transform:translateX(-10px);}
+100%{transform:translateX(0);}
+}
+
+.floatName{
+position:absolute;
+color:#ff1493;
+opacity:0.2;
+font-size:20px;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginBox">
+<h2>🔒 Private For Rasmalaiiii✨🎀😚 💛</h2>
+<p>Enter Secret Password 🥺</p>
+<input type="password" id="passInput">
+<br>
+<button onclick="checkPass()">Unlock 💛</button>
+<p id="error" style="color:red;"></p>
+</div>
+
+<div id="mainContent">
+
+<h1>Will You Be My Rasmalaiiii✨🎀😚 Forever? 🍮💛</h1>
+<div id="pickup"></div>
+
+<button id="yesBtn">Yes 💛</button>
+<button id="noBtn">No 😜</button>
+
+<div id="final" style="display:none; white-space:pre-line; padding:20px;">
+<div id="letter"></div>
+<br><br>
+<div class="glow">I LOVE YOU Rasmalaiiii✨🎀😚 🍮💛</div>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mpeg">
+</audio>
+
+<script>
+
+var correctPassword="rasmalai123"; // CHANGE PASSWORD
+var attempts=0;
+
+function checkPass(){
+let entered=document.getElementById("passInput").value;
+let box=document.getElementById("loginBox");
+
+if(entered===correctPassword){
+box.style.display="none";
+document.getElementById("mainContent").style.display="block";
+document.getElementById("music").play();
+startFloatingNames();
+startPickup();
+}else{
+attempts++;
+document.getElementById("error").innerHTML="Wrong password 😭";
+box.classList.add("shake");
+setTimeout(()=>box.classList.remove("shake"),400);
+if(attempts>=3){
+document.getElementById("error").innerHTML="Itna bhi nahi yaad? 😏";
+}
+}
+}
+
+function startPickup(){
+let lines=[
+"Are you Rasmalaiiii✨🎀😚? You melt me 🍮",
+"You are sweeter than sugar 😍",
+"My heart chooses only you 💛",
+"Unlimited love for you ❤️"
+];
+let i=0;
+setInterval(()=>{
+document.getElementById("pickup").innerHTML=lines[i];
+i=(i+1)%lines.length;
+},2000);
+}
+
+let yes=document.getElementById("yesBtn");
+let no=document.getElementById("noBtn");
+let size=18;
+
+function moveNo(){
+let x=Math.random()*(window.innerWidth-100);
+let y=Math.random()*(window.innerHeight-100);
+no.style.left=x+"px";
+no.style.top=y+"px";
+no.style.transform="rotate("+(Math.random()*360)+"deg)";
+size+=5;
+yes.style.fontSize=size+"px";
+}
+
+no.onmouseover=moveNo;
+no.onclick=moveNo;
+
+yes.onclick=function(){
+if(!confirm("Are you sure Rasmalaiiii✨🎀😚? 🥺")) return;
+if(!confirm("Pakka? 😏")) return;
+if(!confirm("Last chance 😈")) return;
+
+document.getElementById("yesBtn").style.display="none";
+document.getElementById("noBtn").style.display="none";
+document.getElementById("pickup").style.display="none";
+document.querySelector("h1").style.display="none";
+document.getElementById("final").style.display="block";
+
+createHearts();
+fireworks();
+typeLetter();
+}
+
+function createHearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💛";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},200);
+}
+
+function fireworks(){
+for(let i=0;i<30;i++){
+let spark=document.createElement("div");
+spark.innerHTML="✨";
+spark.style.position="absolute";
+spark.style.left=Math.random()*window.innerWidth+"px";
+spark.style.top=Math.random()*window.innerHeight+"px";
+spark.style.fontSize="25px";
+document.body.appendChild(spark);
+setTimeout(()=>spark.remove(),1000);
+}
+}
+
+function startFloatingNames(){
+setInterval(()=>{
+let name=document.createElement("div");
+name.className="floatName";
+name.innerHTML="Rasmalaiiii✨🎀😚";
+name.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(name);
+setTimeout(()=>name.remove(),10000);
+},1000);
+}
+
+let text=`My Sweet Rasmalaiiii✨🎀😚 🍮💛
+
+You made my world sweeter.
+
+Your smile melts me.
+Your voice calms me.
+Your love completes me.
+
+Stay with me forever. ❤️`;
+
+let index=0;
+function typeLetter(){
+if(index<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(index);
+index++;
+setTimeout(typeLetter,40);
+}
+}
+
+</script>
+</body>
+</html>
